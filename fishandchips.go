@@ -4,18 +4,17 @@ import "fmt"
 
 func FishAndChips(n int) string {
 	if n < 0 {
-		return "error"
+		return "error: number is negative"
 	}
 	if n%2 == 0 && n%3 == 0 {
 		return "fish and chips"
-	}
-	if n%2 == 0 {
+	} else if n%2 == 0 {
 		return "fish"
-	}
-	if n%3 == 0 {
+	} else if n%3 == 0 {
 		return "chips"
+	} else {
+		return "error: non divisible"
 	}
-	return "error"
 }
 
 func main() {
