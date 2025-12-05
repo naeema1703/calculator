@@ -2,19 +2,23 @@ package main
 
 import "fmt"
 
-func Gcd(a, b uint) uint {
-	if a == 0 || b == 0 {
-		return 0
+func FirstWord(s string) string {
+	i := 0
+	for i < len(s) && s[i] == ' ' {
+		i++
 	}
-	for b != 0 {
-		a, b = b, a%b
+	if i >= len(s) {
+		return "\n"
 	}
-	return a
+	start := i
+	for i < len(s) && s[i] != ' ' {
+		i++
+	}
+	return s[start:i] + "\n"
 }
 
 func main() {
-	fmt.Println(Gcd(42, 10))
-	fmt.Println(Gcd(42, 12))
-	fmt.Println(Gcd(14, 77))
-	fmt.Println(Gcd(17, 3))
+	fmt.Print(FirstWord("hello there"))
+	fmt.Print(FirstWord(""))
+	fmt.Print(FirstWord("hello   .........  bye"))
 }
